@@ -84,7 +84,7 @@ impl Propagation for ActivationLayer {
     }
 }
 
-enum Layer {
+pub enum Layer {
     FullyConnectedLayer(FullyConnectedLayer),
     ActivationLayer(ActivationLayer),
 }
