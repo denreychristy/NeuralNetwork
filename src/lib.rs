@@ -1,6 +1,5 @@
 use ndarray::Array2;
 use pyo3::prelude::*;
-use rand::RngExt;
 
 mod matrix;
 mod layer;
