@@ -1,8 +1,9 @@
 use ndarray::Array2;
+use rand::RngExt;
 
 #[derive(Clone)]
 pub struct Matrix {
-    array: Array2<f32>,
+    pub array: Array2<f32>,
 }
 
 impl Matrix {
