@@ -1,0 +1,1 @@
+pytest>=7.0\nhypothesis>=6.0\ncoverage>=6.0\nmnist>=0.4

@@ -1,0 +1,1 @@
+test:\n	@echo "Running tests..."\n	@python -m pytest tests/ || (echo "\n\nInstall pytest first: pip install pytest" && false)\n\nlint:\n	@echo "Running linting..."\n	@python -m flake8 .\n\ncoverage:\n	@echo "Running coverage..."\n	@python -m pytest --cov=rust --cov-report=html\n	@echo "Coverage report generated at htmlcov/index.html"
