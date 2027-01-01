@@ -11,8 +11,7 @@ pub use matrix::Matrix;
 
 #[pymodule]
 fn rust(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_class::<Network>()?
-    Ok(())
+    m.add_class::<Network>()
 }
 
 #[pyclass]
