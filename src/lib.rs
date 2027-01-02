@@ -4,7 +4,7 @@ use rand::RngExt;
 mod matrix;
 mod layer;
 mod activation;
-mod loss;
+pub mod loss;
 
 pub use matrix::*;
 pub use layer::*;
@@ -13,7 +13,7 @@ pub use loss::*;
 
 #[pymodule]
 fn rust(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_class::<Network>()?
+    m.add_class::<Network>()?;
     Ok(())
 }
 
