@@ -1,18 +1,18 @@
 use super::Matrix;
 
-trait Propagation {
+pub trait Propagation {
     fn forward(&mut self, input: Matrix) -> Matrix;
     fn backward(&mut self, output_error: Matrix, learning_rate: f32) -> Matrix;
 }
 
-struct FullyConnectedLayer {
+pub struct FullyConnectedLayer {
     input: Matrix,
     weights: Matrix,
     bias: Matrix,
 }
 
 impl FullyConnectedLayer {
-    fn new(input_size: usize, output_size: usize) -> Self {
+    pub fn new(input_size: usize, output_size: usize) -> Self {
         Self {
             input: Matrix::zeros(1, input_size),
             weights: Matrix::random(input_size, output_size, -1.0, 1.0),
@@ -53,14 +53,14 @@ impl Propagation for FullyConnectedLayer {
     }
 }
 
-struct ActivationLayer {
+pub struct ActivationLayer {
     input: Matrix,
     activation: fn(&Matrix) -> Matrix,
     activation_prime: fn(&Matrix) -> Matrix,
 }
 
 impl ActivationLayer {
-    fn new(
+    pub fn new(
         activation: fn(&Matrix) -> Matrix,
         activation_prime: fn(&Matrix) -> Matrix,
     ) -> Self {

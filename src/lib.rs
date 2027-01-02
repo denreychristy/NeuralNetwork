@@ -1,20 +1,24 @@
-use ndarray::Array2;
 use pyo3::prelude::*;
+use rand::RngExt;
 
 mod matrix;
 mod layer;
 mod activation;
 mod loss;
 
-pub use matrix::Matrix;
+pub use matrix::*;
+pub use layer::*;
+pub use activation::*;
+pub use loss::*;
 
 #[pymodule]
 fn rust(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_class::<Network>()
+    m.add_class::<Network>()?
+    Ok(())
 }
 
 #[pyclass]
-struct Network {
+pub struct Network {
     #[allow(dead_code)]
     structure: Vec<usize>,
     layers: Vec<layer::Layer>,
@@ -30,9 +34,9 @@ impl Network {
                 structure[l],
                 structure[l + 1],
             )));
-            layers.push(layer::Layer::ActivationLayer(layer::ActivationLayer::new(
-                activation::vector_tanh,
-                activation::vector_tanh_prime,
+            layers.push(Layer::ActivationLayer(layer::ActivationLayer::new(
+                vector_tanh,
+                vector_tanh_prime,
             )));
         }
 
